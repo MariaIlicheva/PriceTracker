@@ -1,0 +1,24 @@
+management:
+  health:
+    mail:
+      enabled: false
+
+pricetracker:
+  parsing:
+    cron: "-"
+    workers: 2
+    poll-interval-ms: 3600000
+    request-delay-ms: 0
+    retry-delay: 2m
+    stale-after: 10m
+  notifications:
+    from: PriceTracker <noreply@pricetracker.local>
+    site-url: http://localhost
+    poll-interval-ms: 360000
+    batch-size: 20
+    max-age: 24h
+
+logging:
+  level:
+    root: warn
+    ru.pet.project: info

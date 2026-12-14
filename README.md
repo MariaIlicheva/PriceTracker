@@ -37,6 +37,7 @@
 - [Описание REST API](docs/api.md)
 - [CI/CD и развёртывание](docs/ci-cd.md)
 - [Транзакции](docs/transactions.md)
+- [Тесты и тестовые данные](docs/testing.md)
 - [Инструкция пользоваеля](docs/user-guide.md)
 - [ER-диаграмма модели предметной области](docs/ER-diagram.png)
 

@@ -1,9 +1,6 @@
-// Общие помощники интерфейса: безопасная вставка HTML, форматирование цен и дат,
-// ошибки полей формы, всплывающие сообщения.
+// Общие помощники интерфейса: безопасная вставка HTML, форматирование цен и дат, ошибки полей формы, всплывающие сообщения.
 
-// ---------- HTML ----------
-
-/** Уже готовый HTML, который не нужно экранировать. */
+// Уже готовый HTML, который не нужно экранировать
 class SafeHtml {
     constructor(value) {
         this.value = value;
@@ -27,11 +24,10 @@ function toHtml(value) {
     return escapeHtml(value);
 }
 
-/**
- * Шаблон html`...`: всё, что подставлено через ${...}, экранируется.
- * Поэтому название товара вроде "<script>" покажется текстом, а не выполнится.
- * Вложенные html`...` и массивы из них вставляются как есть.
- */
+
+// Шаблон html`...`: всё, что подставлено через ${...} экранируется
+// Поэтому название товара вроде "<script>" покажется текстом, а не выполнится.
+// Вложенные html`...` и массивы из них вставляются как есть.
 export function html(strings, ...values) {
     let out = '';
     strings.forEach((str, i) => {
@@ -41,12 +37,10 @@ export function html(strings, ...values) {
     return new SafeHtml(out);
 }
 
-/** Вставляет готовый HTML внутрь элемента. */
 export function mount(element, content) {
     element.innerHTML = toHtml(content);
 }
 
-/** Иконка из набора ниже. */
 export function icon(name) {
     return new SafeHtml(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`);
 }
@@ -67,17 +61,14 @@ const ICONS = {
     external: '<path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 01-1 1H6a1 1 0 01-1-1V7a1 1 0 011-1h4"/>',
 };
 
-// ---------- Цены и даты ----------
 
 const priceFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
 
-/** 26500 → «26 500 ₽» */
 export function formatPrice(value) {
     if (value === null || value === undefined) return '—';
     return `${priceFormat.format(Number(value))} ₽`;
 }
 
-/** «27 000», «27000,50» → 27000.5; пустая или неверная строка → NaN */
 export function parsePrice(text) {
     const cleaned = String(text).replace(/[\s\u00a0\u202f₽]/g, '').replace(',', '.');
     if (cleaned === '' || !/^\d+(\.\d{1,2})?$/.test(cleaned)) return NaN;
@@ -94,7 +85,7 @@ export function formatShortDate(date) {
     return dateFormat.format(date).replace('.', '');
 }
 
-/** «сегодня в 9:00», «вчера в 21:00», «24 окт в 9:00» */
+// «сегодня в 9:00», «вчера в 21:00», «24 окт в 9:00»
 export function formatWhen(iso) {
     if (!iso) return 'ещё не проверялась';
     const date = new Date(iso);
@@ -107,10 +98,7 @@ export function formatWhen(iso) {
     return `${formatShortDate(date)} в ${time}`;
 }
 
-/**
- * Когда следующая проверка цен: сбор идёт в 9:00 и 21:00 по Москве.
- * Москва живёт в UTC+3 без перехода на летнее время, поэтому сдвиг постоянный.
- */
+
 export function nextCheckText(now = new Date()) {
     const moscow = new Date(now.getTime() + 3 * 3600 * 1000);
     const minutes = moscow.getUTCHours() * 60 + moscow.getUTCMinutes();
@@ -119,7 +107,6 @@ export function nextCheckText(now = new Date()) {
     return 'завтра в 9:00';
 }
 
-/** Склонение: plural(3, 'ссылка', 'ссылки', 'ссылок') → «ссылки» */
 export function plural(n, one, few, many) {
     const mod10 = n % 10;
     const mod100 = n % 100;
@@ -140,10 +127,9 @@ export function statePill(state) {
 
 // ---------- Формы ----------
 
-/**
- * Показывает ошибки под полями. Ключи — имена полей из ответа сервера:
- * «email», «name», «links[0]». Под каждым полем есть <p data-error-for="...">.
- */
+
+//Показывает ошибки под полями.
+//Ключи — имена полей из ответа сервера
 export function showFieldErrors(form, fieldErrors) {
     clearFieldErrors(form);
     for (const [field, message] of Object.entries(fieldErrors)) {
@@ -161,7 +147,7 @@ export function clearFieldErrors(form) {
     form.querySelectorAll('.has-error').forEach(wrap => wrap.classList.remove('has-error'));
 }
 
-/** Блокирует кнопку на время запроса, чтобы форму не отправили дважды. */
+// Блокирует кнопку на время запроса, чтобы форму не отправили дважды
 export async function withBusy(button, action) {
     button.disabled = true;
     try {
@@ -172,7 +158,6 @@ export async function withBusy(button, action) {
 }
 
 // ---------- Всплывающие сообщения ----------
-
 export function toast(message, kind = 'info') {
     const box = document.getElementById('toasts');
     const item = document.createElement('div');

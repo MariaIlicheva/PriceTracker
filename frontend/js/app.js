@@ -1,6 +1,6 @@
-// Точка входа: узнаём, выполнен ли вход, и показываем нужный экран.
-// Экраны переключаются по адресу после «#»: #products, #product-7, #edit-7…
-// Страница при этом не перезагружается, поэтому nginx достаточно отдавать один index.html.
+// Точка входа: узнаём, выполнен ли вход, и показываем нужный экран
+// Экраны переключаются по адресу после
+// Страница при этом не перезагружается, поэтому nginx достаточно отдавать один index.html
 
 import { api, ApiError } from './api.js';
 import { html, icon, mount, toast } from './ui.js';
@@ -13,7 +13,7 @@ import { renderProfile } from './pages/profile.js';
 const view = document.getElementById('view');
 const topbar = document.getElementById('topbar');
 
-/** guest: экран для тех, кто не вошёл (вход и регистрация). */
+// guest: экран для тех, кто не вошёл (вход и регистрация)
 const ROUTES = [
     { pattern: /^login$/, guest: true, title: 'Вход', render: renderLogin },
     { pattern: /^register$/, guest: true, title: 'Регистрация', render: renderRegister },

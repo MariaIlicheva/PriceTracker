@@ -59,7 +59,7 @@ CREATE TABLE links (
 
 CREATE INDEX links_marketplace_idx ON links (marketplace_id);
 
--- Связь «товар — ссылка» (многие ко многим) ----------------------------------
+-- Связь товар — ссылка (многие ко многим) ----------------------------------
 CREATE TABLE product_links (
                                product_id BIGINT      NOT NULL REFERENCES products (id) ON DELETE CASCADE,
                                link_id    BIGINT      NOT NULL REFERENCES links (id) ON DELETE CASCADE,

@@ -1,12 +1,12 @@
-// Обращения к REST API бэкенда. Формат запросов и ответов описан в docs/api.md.
-// Фронтенд и API открываются с одного адреса (nginx пересылает /api на бэкенд),
-// поэтому cookie сессии JSESSIONID браузер отправляет сам.
+// Обращения к REST API бэкенда
+// Фронтенд и API открываются с одного адреса (nginx пересылает /api на бэкенд)
+// поэтому cookie сессии JSESSIONID браузер отправляет сам
 
 const BASE = '/api/v1';
 const CSRF_COOKIE = 'XSRF-TOKEN';
 const CSRF_HEADER = 'X-XSRF-TOKEN';
 
-/** Ошибка от сервера: код ответа, общий текст и ошибки по полям формы. */
+// Ошибка от сервера: код ответа, общий текст и ошибки по полям формы
 export class ApiError extends Error {
     constructor(status, body) {
         super(body?.message || defaultMessage(status));
@@ -29,10 +29,10 @@ function readCookie(name) {
     return found ? decodeURIComponent(found.slice(prefix.length)) : null;
 }
 
-/**
- * CSRF-токен для POST/PUT/PATCH/DELETE. Обычно он уже лежит в cookie XSRF-TOKEN.
- * После входа Spring удаляет старый токен, тогда берём новый у /auth/csrf.
- */
+
+// CSRF-токен для POST/PUT/PATCH/DELETE. Обычно он уже лежит в cookie XSRF-TOKEN
+//После входа Spring удаляет старый токен, тогда берём новый у /auth/csrf
+
 async function csrfToken(forceFresh) {
     if (!forceFresh) {
         const fromCookie = readCookie(CSRF_COOKIE);
@@ -54,11 +54,11 @@ async function readBody(response) {
     }
 }
 
-/**
- * @param {string} method HTTP-метод
- * @param {string} path путь после /api/v1
- * @param {{json?: object, form?: object}} payload тело в JSON или как HTML-форма (для входа)
- */
+
+// @param {string} method HTTP-метод
+// @param {string} path путь после /api/v1
+// @param {{json?: object, form?: object}} payload тело в JSON или как HTML-форма (для входа)
+
 async function request(method, path, payload = {}, isRetry = false) {
     const headers = { Accept: 'application/json' };
     let body;
